@@ -1,10 +1,10 @@
 # PROJECT_STATE — Mémoire Compressée (< 50 lignes)
 
 - **Projet :** `doomcast` (Moteur Raycaster 2.5D en C / Raylib / GNU Make / Emscripten)
-- **Dépôt :** `https://github.com/nathch-17/raycaster-raylib-c` (`main` <- `dev` <- `feat/*`)
-- **Branche active :** `feat/textures-framebuffer` (créée depuis `dev`)
-- **Jalon courant :** `M2 — Rendu Logiciel & Textures` (M1 socle 3D validé sur `main` `eae6e83`)
-- **Prochaine étape :** Concevoir `include/renderer.h` / `src/renderer.c` (framebuffer CPU `Color*` + `UpdateTexture`) et `wallX`/`texX`/`texY` selon la méthode 80/20.
+- **Dépôt :** `https://github.com/nathch-17/raycaster-raylib-c` (`main` <- `dev` <- `feat/*`) · **Project `#4` :** `https://github.com/users/nathch-17/projects/4`
+- **Branche active :** `feat/textures-framebuffer` (issue `#5`, créée depuis `dev`)
+- **Jalon courant :** `M2 — Rendu Logiciel & Textures` (M1 `#4` validé sur `main` `eae6e83`)
+- **Prochaine étape :** `#5` — Concevoir `include/renderer.h` / `src/renderer.c` (framebuffer CPU `Color*` + `UpdateTexture`) et `wallX`/`texX`/`texY` (80/20).
 
 ## Architecture & Fichiers Actifs
 - **Gouvernance :** `AGENTS.md`, `docs/KANBAN.md`, `PROJECT_STATE.md`, `.gitignore`

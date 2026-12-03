@@ -37,13 +37,13 @@ Architecture des branches : **`main` <- `dev` <- `feat/*` | `fix/*` | `refactor/
 
 ---
 
-## Règle 3 — Synchronisation Automatique Kanban, `PROJECT_STATE.md` & Obsidian
+## Règle 3 — Synchronisation Automatique Kanban (GitHub Project `#4`), `PROJECT_STATE.md` & Obsidian
 
 À chaque **début** et **fin** de tâche, mettre à jour simultanément :
-1. **`docs/KANBAN.md`** (dépôt Git) et **`notes_vault/Projets/doomcast/KANBAN.md`** (vault Obsidian) :
-   - Début de tâche : déplacer la carte vers **`En cours (In Progress)`**.
-   - Fin d'implémentation (code prêt pour contrôle) : déplacer vers **`À tester / Valgrind (Review)`**.
-   - Après passage `make re` + Valgrind/ASan et merge dans `dev` : déplacer vers **`Terminé (Done)`**.
+1. **`docs/KANBAN.md`**, **`notes_vault/Projets/doomcast/KANBAN.md`** et le **GitHub Project `#4`** (`https://github.com/users/nathch-17/projects/4`, `projectId`: `PVT_kwHODc0kuM4BufOE`, `Status` `fieldId`: `PVTSSF_lAHODc0kuM4BufOEzhsjgi8`) via `gh project item-edit` :
+   - Début de tâche : déplacer la carte vers **`En cours (In Progress)`** (`e61940e4`).
+   - Fin d'implémentation (code prêt pour contrôle) : déplacer vers **`À tester / Valgrind (Review)`** (`16f34ff4`), pousser la branche et ouvrir une PR ciblant **`dev`** avec `Closes #<X>`.
+   - Après passage `make re` + Valgrind/ASan et merge dans `dev` : vérifier le passage vers **`Terminé (Done)`** (`c4d1d892`) et cocher les cases dans l'issue `#<X>`.
 2. **`PROJECT_STATE.md`** : garder strictement sous 50 lignes (compacter les jalons clôturés).
 3. **Mémoire Obsidian (`notes_vault/Projets/doomcast/`) :**
    - Mettre à jour la fiche de synthèse `00-Synthese-doomcast.md` à chaque clôture de tâche.
