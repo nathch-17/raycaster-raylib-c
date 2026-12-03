@@ -5,9 +5,9 @@
 
 // regroupement des fonctions de dessin
 
-void draw_minimap(Player *pl);
-void draw_weapon(Player *pl);
-void draw_crosshair();
-void DrawHud(Player *pl);
+void drawMinimap(Player *pl);
+void drawWeapon(Player *pl);
+void drawCrosshair();
+void drawHud(Player *pl);
 
 #endif

@@ -22,7 +22,7 @@ struct joueur {
 };
 
 typedef struct joueur Player;
-void init_player(Player *pl);
-void shoot_player(Player *pl);
-void move_player2(Player *pl);
+void initPlayer(Player *pl);
+void shootPlayer(Player *pl);
+void movePlayer2(Player *pl);
 #endif

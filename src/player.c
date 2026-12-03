@@ -4,7 +4,7 @@
 #include <raylib.h>
 #include <stddef.h>
 
-void init_player(Player *pl) {
+void initPlayer(Player *pl) {
   pl->joueur = 'P';
   pl->pos_x = 3.5f;
   pl->pos_y = 3.5f;
@@ -16,7 +16,7 @@ void init_player(Player *pl) {
   pl->shoot_timer = 0;
 }
 
-void shoot_player(Player *pl) {
+void shootPlayer(Player *pl) {
   /*definition de départ de la balle que le joueur tirera*/
 
   /*position depuis laquelle la balle partira*/
@@ -37,7 +37,7 @@ void shoot_player(Player *pl) {
   pl->shoot_timer = 10;
 }
 
-void move_player2(Player *pl) {
+void movePlayer2(Player *pl) {
 
   int target_y;
   int target_x;
@@ -87,7 +87,7 @@ void move_player2(Player *pl) {
 
   if ((IsKeyPressed(KEY_SPACE) || IsMouseButtonDown(MOUSE_BUTTON_LEFT)) &&
       pl->shoot_timer == 0) {
-    shoot_player(pl);
+    shootPlayer(pl);
   }
   if (pl->shoot_timer > 0) {
     pl->shoot_timer--;

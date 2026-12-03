@@ -4,7 +4,7 @@
 #include "raylib.h"
 #include <math.h>
 
-void draw_wall_slice(float wall_height, int x) {
+void drawWallSlice(float wall_height, int x) {
   int screenHeight = GetScreenHeight();
 
   int draw_start = (screenHeight / 2) - (wall_height / 2);
@@ -20,7 +20,7 @@ void draw_wall_slice(float wall_height, int x) {
   DrawLine(x, draw_start, x, draw_end, BLUE);
 }
 
-void cast_rays(Player *pl) {
+void castRays(Player *pl) {
 
   int screenWidth = GetScreenWidth();
   float angle_step = PI / 3 / screenWidth;
@@ -52,6 +52,6 @@ void cast_rays(Player *pl) {
     distance_mur = distance_mur * cos(pl->angle - ray_angle);
 
     wall_height = GetScreenHeight() / distance_mur;
-    draw_wall_slice(wall_height, i);
+    drawWallSlice(wall_height, i);
   }
 }

@@ -10,30 +10,30 @@
 
 static Player pl;
 
-void UpdateDrawFrame(void) {
+void updateDrawFrame(void) {
   BeginDrawing();
   ClearBackground(BLACK);
-  cast_rays(&pl);
-  move_player2(&pl);
-  DrawHud(&pl);
+  castRays(&pl);
+  movePlayer2(&pl);
+  drawHud(&pl);
   EndDrawing();
 }
 
 int main(void) {
 
   InitWindow(SCREEN_W, SCREEN_H, "mini jeu - basic window");
-  init_player(&pl);
+  initPlayer(&pl);
 
 #if defined(PLATFORM_WEB)
   /* 0 = laisse la navigauteur gérer les fps
    * 1 = simule boucle infinie
    */
 
-  emscripten_set_main_loop(UpdateDrawFrame, 0, 1);
+  emscripten_set_main_loop(updateDrawFrame, 0, 1);
 #else
   SetTargetFPS(60);
   while (!WindowShouldClose()) {
-    UpdateDrawFrame();
+    updateDrawFrame();
   }
 #endif
 

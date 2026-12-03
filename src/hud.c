@@ -7,7 +7,7 @@
 #define MAP_WIDTH 20
 #define TILE_SIZE 8
 
-void draw_minimap(Player *pl) {
+void drawMinimap(Player *pl) {
   /*dessin mur*/
   for (int i = 0; i < MAP_WIDTH; i++) {
     for (int j = 0; j < MAP_HEIGHT; j++) {
@@ -48,7 +48,7 @@ void draw_minimap(Player *pl) {
   }
 }
 /*draw weapon à remplacer plus tard*/
-void draw_weapon(Player *pl) {
+void drawWeapon(Player *pl) {
   int screenW = GetScreenWidth();
   int screenH = GetScreenHeight();
 
@@ -72,7 +72,7 @@ void draw_weapon(Player *pl) {
   DrawRectangle(weapon_x - 10, weapon_y + 40, weapon_w + 20, 20,
                 GRAY); // Détail
 }
-void draw_crosshair() {
+void drawCrosshair() {
   int center_x = GetScreenWidth() / 2;
   int center_y = GetScreenHeight() / 2;
   int size = 10;          // La longueur des branches
@@ -88,9 +88,9 @@ void draw_crosshair() {
   Vector2 end_v = {center_x, center_y + size};
   DrawLineEx(start_v, end_v, thickness, LIME);
 }
-void DrawHud(Player *pl) {
+void drawHud(Player *pl) {
 
-  draw_minimap(pl);
-  draw_weapon(pl);
-  draw_crosshair();
+  drawMinimap(pl);
+  drawWeapon(pl);
+  drawCrosshair();
 }
