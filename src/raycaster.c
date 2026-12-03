@@ -1,8 +1,8 @@
-#include "game.h"
+#include "raycaster.h"
 #include "map.h"
 #include "player.h"
-#include "raylib.h"
 #include <math.h>
+#include <raylib.h>
 
 void drawWallSlice(float wall_height, int x) {
   int screenHeight = GetScreenHeight();

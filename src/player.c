@@ -2,7 +2,6 @@
 #include "map.h"
 #include <math.h>
 #include <raylib.h>
-#include <stddef.h>
 
 void initPlayer(Player *pl) {
   pl->joueur = 'P';

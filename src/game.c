@@ -1,7 +1,8 @@
 #include "game.h"
 #include "hud.h"
 #include "player.h"
-#include "raylib.h"
+#include "raycaster.h"
+#include <raylib.h>
 #include <stdlib.h>
 
 #if defined(PLATFORM_WEB)

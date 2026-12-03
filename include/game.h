@@ -1,5 +1,3 @@
-#include "player.h"
-#include <raylib.h>
 #ifndef GAME_H
 #define GAME_H
 
@@ -8,7 +6,4 @@
 #define SCREEN_W 1920
 #define SCREEN_H 1200
 
-/*-------RAYCASTER-----------*/
-
-void castRays(Player *pl);
 #endif
