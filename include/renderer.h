@@ -2,6 +2,8 @@
 #define RENDERER_H
 // FrameBuffer
 #include <raylib.h>
+#include <stdbool.h>
+
 struct Renderer {
  int width;
  int height;
