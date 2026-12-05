@@ -4,13 +4,24 @@
 #include <raylib.h>
 #include <stdbool.h>
 
+#define TEX_SIZE 64
+#define MAX_TEXTURES 4
+
+typedef struct {
+    int width;
+    int height;
+    Color pixels[TEX_SIZE * TEX_SIZE];
+} TextureCPU;
+
 struct Renderer {
  int width;
  int height;
  Color *pixels; /* 8 octets sur 64 */
  Texture2D texture;
+ TextureCPU textures[MAX_TEXTURES];
 };
 typedef struct Renderer Renderer ;
+
 
 
 bool initRenderer(Renderer *r, int width, int height);
