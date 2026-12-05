@@ -23,7 +23,7 @@ if(r->texture.id == 0){
     r->pixels = NULL;
     return false;
 }
-
+generateProceduralTextures(r);
 return true;
 
 }
