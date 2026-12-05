@@ -80,3 +80,22 @@ void presentFrameBuffer(Renderer *r){
 
 
 }
+void generateProceduralTextures(Renderer *r){
+    if(r == NULL)return;
+    r->textures[0].width = TEX_SIZE;
+    r->textures[0].height = TEX_SIZE;
+
+    for(int ty = 0;ty< TEX_SIZE;ty++){
+        for(int tx = 0;tx< TEX_SIZE;tx++){
+            if(ty == 0 || ty == TEX_SIZE-1 || tx == 0 || tx == TEX_SIZE-1){
+                r->textures[0].pixels[ty*r->textures[0].width+tx] = RED;
+            }
+            else if( ((ty / 8) + (tx / 8))%2  == 0){
+                r->textures[0].pixels[ty*r->textures[0].width+tx] = BLACK;
+            }else{
+
+                r->textures[0].pixels[ty*r->textures[0].width+tx] = WHITE;
+            }
+        }
+    }
+}

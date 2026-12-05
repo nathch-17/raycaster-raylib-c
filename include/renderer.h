@@ -29,4 +29,5 @@ void freeRenderer(Renderer *r);
 void clearFrameBuffer(Renderer *r, Color ceiling, Color floor);
 void putPixel(Renderer *r, int x, int y, Color color);
 void presentFrameBuffer(Renderer *r);
+void generateProceduralTextures(Renderer *r);
 #endif
