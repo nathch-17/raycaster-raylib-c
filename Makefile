@@ -1,8 +1,8 @@
 
-CC = gcc 
+CC = gcc
 CFLAGS = -Wall -Wextra -Werror -I include -lraylib -lm -Wl,-rpath=/usr/local/lib
 NAME = test
-SRC = src/game.c src/map.c src/player.c src/raycaster.c src/hud.c
+SRC = src/game.c src/map.c src/player.c src/raycaster.c src/hud.c src/renderer.c
 OBJ = $(SRC:.c=.o)
 
 # --- Configuration Web (Emscripten) ---
@@ -37,4 +37,3 @@ fclean: clean
 re: fclean all
 
 .PHONY: all web clean fclean re
-

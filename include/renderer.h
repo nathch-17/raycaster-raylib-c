@@ -7,7 +7,7 @@
 struct Renderer {
  int width;
  int height;
- Color *pixel; /* 8 octets sur 64 */
+ Color *pixels; /* 8 octets sur 64 */
  Texture2D texture;
 };
 typedef struct Renderer Renderer ;
