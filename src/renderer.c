@@ -38,6 +38,8 @@ void freeRenderer(Renderer *r){
 
     if(r->texture.id != 0){
         UnloadTexture(r->texture);
+        r->texture.id = 0;
+
 
         r->width = 0;
         r->height = 0;
@@ -46,6 +48,7 @@ void freeRenderer(Renderer *r){
 
 }
 void putPixel(Renderer *r, int x, int y, Color color){
+    if (r == NULL || r->pixels == NULL) return;
     if(x >= 0 && x < r->width && y >= 0 && y < r->height){
         r->pixels[y * r->width + x] = color;
     }
