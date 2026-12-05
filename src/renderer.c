@@ -5,6 +5,28 @@
 #include <stddef.h>
 #include <stdlib.h>
 
+void generateProceduralTextures(Renderer *r){
+    if(r == NULL)return;
+    r->textures[0].width = TEX_SIZE;
+    r->textures[0].height = TEX_SIZE;
+
+    for(int ty = 0;ty< TEX_SIZE;ty++){
+        for(int tx = 0;tx< TEX_SIZE;tx++){
+            if(ty == 0 || ty == TEX_SIZE-1 || tx == 0 || tx == TEX_SIZE-1){
+                r->textures[0].pixels[ty*r->textures[0].width+tx] = RED;
+            }
+            else if( ((ty / 8) + (tx / 8))%2  == 0){
+                r->textures[0].pixels[ty*r->textures[0].width+tx] = BLACK;
+            }else{
+
+                r->textures[0].pixels[ty*r->textures[0].width+tx] = WHITE;
+            }
+        }
+    }
+}
+
+
+
 bool initRenderer(Renderer *r, int width, int height){
     if(r == NULL || width <= 0 || height <= 0){
         return false;
@@ -80,22 +102,47 @@ void presentFrameBuffer(Renderer *r){
 
 
 }
-void generateProceduralTextures(Renderer *r){
-    if(r == NULL)return;
-    r->textures[0].width = TEX_SIZE;
-    r->textures[0].height = TEX_SIZE;
 
-    for(int ty = 0;ty< TEX_SIZE;ty++){
-        for(int tx = 0;tx< TEX_SIZE;tx++){
-            if(ty == 0 || ty == TEX_SIZE-1 || tx == 0 || tx == TEX_SIZE-1){
-                r->textures[0].pixels[ty*r->textures[0].width+tx] = RED;
-            }
-            else if( ((ty / 8) + (tx / 8))%2  == 0){
-                r->textures[0].pixels[ty*r->textures[0].width+tx] = BLACK;
-            }else{
 
-                r->textures[0].pixels[ty*r->textures[0].width+tx] = WHITE;
-            }
-        }
+void drawTexturedColumn(Renderer *r, int x, float wall_height, float wallX, int side){
+
+    int texX;
+    float step;
+    float texPos;
+    int draw_start = (r->height / 2) - (wall_height / 2);
+
+    int draw_end = (r->height / 2) + (wall_height / 2);
+
+    if (draw_start < 0) {
+      draw_start = 0;
     }
+    if (draw_end >= r->height) {
+      draw_end = r->height - 1;
+    }
+    texX = (int)(wallX * TEX_SIZE);
+
+   if (texX < 0) texX = 0;
+   if (texX >= TEX_SIZE) texX = TEX_SIZE - 1;
+
+   step = (float)TEX_SIZE / wall_height;
+
+   texPos = (draw_start - (r->height / 2.0f) + (wall_height/2.0f)) * step;
+
+   for(int y = draw_start;y <= draw_end; y++){
+      int texY = (int)texPos & (TEX_SIZE -1);
+
+      texPos += step;
+
+      Color c = r->textures[0].pixels[texY * TEX_SIZE +  texX];
+
+      if(side == 1){
+          c.r /= 2; c.g /= 2; c.b /= 2;
+      }
+     putPixel(r, x, y, c);
+
+
+  }
+
+
+
 }

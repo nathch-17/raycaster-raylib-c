@@ -11,15 +11,15 @@
 #endif
 
 static Player pl;
-static Renderer renderer;
+static Renderer r;
 
 
 void updateDrawFrame(void) {
   BeginDrawing();
   ClearBackground(BLACK);
-  clearFrameBuffer(&renderer, DARKGRAY, GRAY);
-  presentFrameBuffer(&renderer);
-  castRays(&pl);
+  clearFrameBuffer(&r, DARKGRAY, GRAY);
+  castRays(&pl,&r);
+  presentFrameBuffer(&r);
   movePlayer2(&pl);
   drawHud(&pl);
   EndDrawing();
@@ -28,7 +28,7 @@ void updateDrawFrame(void) {
 int main(void) {
 
   InitWindow(SCREEN_W, SCREEN_H, "mini jeu - basic window");
-  initRenderer(&renderer, SCREEN_W, SCREEN_H);
+  initRenderer(&r, SCREEN_W, SCREEN_H);
   initPlayer(&pl);
 
 #if defined(PLATFORM_WEB)
@@ -43,7 +43,7 @@ int main(void) {
     updateDrawFrame();
   }
 #endif
-freeRenderer(&renderer);
+freeRenderer(&r);
 
   CloseWindow();
   return EXIT_SUCCESS;

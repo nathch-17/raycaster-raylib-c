@@ -4,6 +4,7 @@
 #include <math.h>
 #include "player.h"
 #include "game.h"
+#include "renderer.h"
 
 typedef struct {
     float rawDist;
@@ -13,8 +14,9 @@ typedef struct {
     int hit;       // 1 si mur touché, 0 si hors-map
 } RayHit;
 
+
 void drawWallSlice(float wall_height, int x );
-void castRays(Player *pl);
+void castRays(Player *pl, Renderer *r);
 
 
 #endif

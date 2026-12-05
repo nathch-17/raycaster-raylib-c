@@ -106,14 +106,10 @@ void drawWallSlice(float wall_height, int x) {
 
 void castRays(Player *pl, Renderer *r) {
 
-  int screenWidth = GetScreenWidth();
+  int screenWidth = r->width;
   float angle_step = PI / 3 / screenWidth;
 
   float start_angle = pl->angle - PI / 6;
-
-  float ray_angle, ray_dir_x, ray_dir_y;
-
-  float wall_height, distance_mur, dx, dy;
 
   for (int i = 0; i < r->width; i++) {
       float ray_angle = start_angle + i * angle_step;
@@ -122,7 +118,8 @@ void castRays(Player *pl, Renderer *r) {
           continue;
 
       float wall_height = r->height / hit.perpDist;
+      drawTexturedColumn(r, i, wall_height,hit.wallX, hit.side);
       // Brique 4 : dessiner la colonne texturée dans le framebuffer r (à la place de drawWallSlice)
-  }
 
+      }
 }
