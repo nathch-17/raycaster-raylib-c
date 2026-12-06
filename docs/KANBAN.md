@@ -32,16 +32,16 @@
 
 ## En cours (In Progress)
 
-- [ ] **#5 [M2] `feat/textures-framebuffer`** *(Branche active)* — Création de `include/renderer.h` et `src/renderer.c`, framebuffer CPU (`Color*`) + `UpdateTexture`, textures procédurales `64x64`, calcul de `wallX` / `texX` / `texY` dans `raycaster.c`. ([Issue #5](https://github.com/nathch-17/raycaster-raylib-c/issues/5))
-  - **Zone A (Noyau Dur utilisateur) :** Layout mémoire framebuffer (`Color*` + `Texture2D`), générateur procédural `64x64`, calcul `wallX`/`texX`/`texY` + tracé colonne par colonne.
-  - **Zone B (Plomberie IA après Zone A) :** Cibles Valgrind/ASan dans `Makefile`, tests unitaires de bornes et revue finale.
-  - **DoD :** `make re` (`-Wall -Wextra -Werror`) sans warning + Valgrind/ASan 0 fuite.
+*(Aucune carte en cours d'implémentation — `#5` est en revue/tests ci-dessous.)*
 
 ---
 
 ## À tester / Valgrind (Review)
 
-*(Aucune carte en revue pour le moment — déplacer ici après implémentation pour passage `make re` + Valgrind / ASan avant merge sur `dev`.)*
+- [ ] **#5 [M2] `feat/textures-framebuffer`** *(Branche active — PR vers `dev` à ouvrir après contrôle runtime)* — `include/renderer.h`, `src/renderer.c`, `DrawTexturePro`, textures procédurales `64x64`, DDA + `wallX` / `texX` / `texY` dans `raycaster.c`. ([Issue #5](https://github.com/nathch-17/raycaster-raylib-c/issues/5))
+  - **Zone A (Noyau Dur utilisateur) :** Implémentée (`initRenderer`, `freeRenderer`, `clearFrameBuffer`, `putPixel`, `presentFrameBuffer`, `generateProceduralTextures`, `drawTexturedColumn`, `castSingleRay`).
+  - **Zone B (Plomberie IA) :** `Makefile` mis à jour (`make asan`, `make valgrind`).
+  - **Gate vérifié :** `make re` (`-Wall -Wextra -Werror`) et `make asan` compilent sans warning ; reste validation runtime interactive `./test_asan` (ou `valgrind` si installé) avant merge vers `dev`.
 
 ---
 
