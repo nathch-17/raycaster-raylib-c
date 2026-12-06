@@ -1,49 +1,50 @@
 # KANBAN — `doomcast` (C / Raylib)
 
 > Modèle de gouvernance inspiré de `blade-ball-roblox` + méthode `mentor-80-20-obsidian`.  
-> Miroir Obsidian : `notes_vault/Projets/doomcast/KANBAN.md`
+> **GitHub Project V2 `#4` :** https://github.com/users/nathch-17/projects/4 (`projectId`: `PVT_kwHODc0kuM4BufOE`, `Status` `fieldId`: `PVTSSF_lAHODc0kuM4BufOEzhsjgi8` — options `Backlog`: `3a624d12`, `In Progress`: `e61940e4`, `Review`: `16f34ff4`, `Done`: `c4d1d892`)  
+> **Miroir Obsidian :** `notes_vault/Projets/doomcast/KANBAN.md`
 
 ## Suivi des Milestones (Jalons)
 
-| Jalon | Intitulé | Statut | Branches / Livrables | Critère de validation (DoD) |
+| Jalon | Intitulé | Statut | Issues / Branches | Critère de validation (DoD) |
 | :---: | :--- | :---: | :--- | :--- |
-| **M1** | Socle Moteur 3D | Terminé (Done) | `main` (`eae6e83`) | Boucle raycasting/DDA de base, murs unis, collisions glissantes, minimap 2D, `make re` propre |
-| **M2** | Rendu Logiciel & Textures | En cours | `feat/textures-framebuffer`, `feat/floor-ceiling-casting`, `feat/png-asset-loader` | Framebuffer CPU + `UpdateTexture`, murs/sols/plafonds texturés, PNG chargés, 0 fuite Valgrind |
-| **M3** | Architecture Système & Outillage | Backlog | `feat/map-loader`, `feat/telemetry-hud` | Cartes `.map` dynamiques (`malloc`/`realloc`) + erreurs E/S strictes + HUD `F3` (`clock_gettime`) |
-| **M4** | Déploiement Portfolio | Backlog | `feat/wasm-demo` | `make web` Emscripten jouable sur GitHub Pages + `README.md` d'architecture avec GIF |
+| **M1** | Socle Moteur 3D | Terminé (Done) | `#4` · `main` (`eae6e83`) | Boucle raycasting/DDA de base, murs unis, collisions glissantes, minimap 2D, `make re` propre |
+| **M2** | Rendu Logiciel & Textures | En cours | `#5` (`feat/textures-framebuffer`), `#6` (`feat/floor-ceiling-casting`), `#7` (`feat/png-asset-loader`) | Framebuffer CPU + `UpdateTexture`, murs/sols/plafonds texturés, PNG chargés, 0 fuite Valgrind |
+| **M3** | Architecture Système & Outillage | Backlog | `#8` (`feat/map-loader`), `#9` (`feat/telemetry-hud`) | Cartes `.map` dynamiques (`malloc`/`realloc`) + erreurs E/S strictes + HUD `F3` (`clock_gettime`) |
+| **M4** | Déploiement Portfolio | Backlog | `#10` (`feat/wasm-demo`) | `make web` Emscripten jouable sur GitHub Pages + `README.md` d'architecture avec GIF |
 
 ---
 
 ## À faire (Backlog)
 
-- [ ] **[M2] `feat/floor-ceiling-casting`** — Raycasting horizontal des sols et plafonds texturés dans le framebuffer CPU.
-  - *Branche cible :* `feat/floor-ceiling-casting` (depuis `dev`)
-- [ ] **[M2] `feat/png-asset-loader`** — Chargement de textures PNG externes depuis `assets/textures/` *(harmoniser `assets/texture/wall-brick.png`)* avec libération propre (`UnloadImage` / `free`).
-  - *Branche cible :* `feat/png-asset-loader` (depuis `dev`)
-- [ ] **[M3] `feat/map-loader`** — Parseur de cartes externes `.map` (texte puis binaire) avec allocation dynamique (`malloc`/`realloc`) et gestion stricte des erreurs d'E/S.
-  - *Branche cible :* `feat/map-loader` (depuis `dev`)
-- [ ] **[M3] `feat/telemetry-hud`** — Overlay `F3` (`clock_gettime` pour `raycast_ms` / `render_ms`, compteur mémoire tas).
-  - *Branche cible :* `feat/telemetry-hud` (depuis `dev`)
-- [ ] **[M4] `feat/wasm-demo`** — Cible `make web` avec Emscripten pour démo jouable sur GitHub Pages + `README.md` d'architecture avec GIF.
-  - *Branche cible :* `feat/wasm-demo` (depuis `dev`)
+- [ ] **#6 [M2] `feat/floor-ceiling-casting`** — Raycasting horizontal des sols et plafonds texturés dans le framebuffer CPU.
+  - *Branche cible :* `feat/floor-ceiling-casting` (depuis `dev`) · [Issue #6](https://github.com/nathch-17/raycaster-raylib-c/issues/6)
+- [ ] **#7 [M2] `feat/png-asset-loader`** — Chargement de textures PNG externes depuis `assets/textures/` *(harmoniser `assets/texture/wall-brick.png`)* avec libération propre (`UnloadImage` / `free`).
+  - *Branche cible :* `feat/png-asset-loader` (depuis `dev`) · [Issue #7](https://github.com/nathch-17/raycaster-raylib-c/issues/7)
+- [ ] **#8 [M3] `feat/map-loader`** — Parseur de cartes externes `.map` (texte puis binaire) avec allocation dynamique (`malloc`/`realloc`) et gestion stricte des erreurs d'E/S.
+  - *Branche cible :* `feat/map-loader` (depuis `dev`) · [Issue #8](https://github.com/nathch-17/raycaster-raylib-c/issues/8)
+- [ ] **#9 [M3] `feat/telemetry-hud`** — Overlay `F3` (`clock_gettime` pour `raycast_ms` / `render_ms`, compteur mémoire tas).
+  - *Branche cible :* `feat/telemetry-hud` (depuis `dev`) · [Issue #9](https://github.com/nathch-17/raycaster-raylib-c/issues/9)
+- [ ] **#10 [M4] `feat/wasm-demo`** — Cible `make web` avec Emscripten pour démo jouable sur GitHub Pages + `README.md` d'architecture avec GIF.
+  - *Branche cible :* `feat/wasm-demo` (depuis `dev`) · [Issue #10](https://github.com/nathch-17/raycaster-raylib-c/issues/10)
 
 ---
 
 ## En cours (In Progress)
 
-- [ ] **[M2] `feat/textures-framebuffer`** *(Branche active)* — Création de `include/renderer.h` et `src/renderer.c`, framebuffer CPU (`Color*`) + `UpdateTexture`, textures procédurales `64x64`, calcul de `wallX` / `texX` / `texY` dans `raycaster.c`.
-  - **Zone A (Noyau Dur utilisateur) :** Layout mémoire framebuffer (`Color*` + `Texture2D`), générateur procédural `64x64`, calcul `wallX`/`texX`/`texY` + tracé colonne par colonne.
-  - **Zone B (Plomberie IA après Zone A) :** Cibles Valgrind/ASan dans `Makefile`, tests unitaires de bornes et revue finale.
-  - **DoD :** `make re` (`-Wall -Wextra -Werror`) sans warning + Valgrind/ASan 0 fuite.
+*(Aucune carte en cours d'implémentation — `#5` est en revue/tests ci-dessous.)*
 
 ---
 
 ## À tester / Valgrind (Review)
 
-*(Aucune carte en revue pour le moment — déplacer ici après implémentation pour passage `make re` + Valgrind / ASan avant merge sur `dev`.)*
+- [ ] **#5 [M2] `feat/textures-framebuffer`** *(Branche active — PR vers `dev` à ouvrir après contrôle runtime)* — `include/renderer.h`, `src/renderer.c`, `DrawTexturePro`, textures procédurales `64x64`, DDA + `wallX` / `texX` / `texY` dans `raycaster.c`. ([Issue #5](https://github.com/nathch-17/raycaster-raylib-c/issues/5))
+  - **Zone A (Noyau Dur utilisateur) :** Implémentée (`initRenderer`, `freeRenderer`, `clearFrameBuffer`, `putPixel`, `presentFrameBuffer`, `generateProceduralTextures`, `drawTexturedColumn`, `castSingleRay`).
+  - **Zone B (Plomberie IA) :** `Makefile` mis à jour (`make asan`, `make valgrind`).
+  - **Gate vérifié :** `make re` (`-Wall -Wextra -Werror`) et `make asan` compilent sans warning ; reste validation runtime interactive `./test_asan` (ou `valgrind` si installé) avant merge vers `dev`.
 
 ---
 
 ## Terminé (Done)
 
-- [x] **[M1] Socle Moteur 3D** (`main` `eae6e83`) — Boucle DDA / raycasting de base, rendu murs unis, collisions glissantes, minimap 2D *(+ tir hitscan, HUD minimal et portage Web initial compilant sous `-Wall -Wextra -Werror`)*.
+- [x] **#4 [M1] Socle Moteur 3D** (`main` `eae6e83`) — Boucle DDA / raycasting de base, rendu murs unis, collisions glissantes, minimap 2D *(+ tir hitscan, HUD minimal et portage Web initial compilant sous `-Wall -Wextra -Werror`)*. ([Issue #4](https://github.com/nathch-17/raycaster-raylib-c/issues/4))
