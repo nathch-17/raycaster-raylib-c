@@ -94,7 +94,9 @@ void clearFrameBuffer(Renderer *r, Color ceiling, Color floor){
 void presentFrameBuffer(Renderer *r){
     if(r != NULL && r->pixels != NULL && r->texture.id != 0){
         UpdateTexture(r->texture, r->pixels);
-            DrawTexture(r->texture, 0, 0, WHITE);
+        Rectangle src = { 0, 0, (float)r->width, (float)r->height };
+        Rectangle dst = { 0, 0, (float)GetScreenWidth(), (float)GetScreenHeight() };
+        DrawTexturePro(r->texture, src, dst, (Vector2){ 0, 0 }, 0.0f, WHITE);
     }
     else{
         return;
