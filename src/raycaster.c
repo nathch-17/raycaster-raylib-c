@@ -119,7 +119,6 @@ void castRays(Player *pl, Renderer *r) {
 
       float wall_height = r->height / hit.perpDist;
       drawTexturedColumn(r, i, wall_height,hit.wallX, hit.side);
-      // Brique 4 : dessiner la colonne texturée dans le framebuffer r (à la place de drawWallSlice)
 
       }
 }
