@@ -2,19 +2,20 @@
 
 - **Projet :** `doomcast` (Moteur Raycaster 2.5D en C / Raylib / GNU Make / Emscripten)
 - **Dépôt :** `https://github.com/nathch-17/raycaster-raylib-c` (`main` <- `dev` <- `feat/*`) · **Project `#4` :** `https://github.com/users/nathch-17/projects/4`
-- **Branche active :** `feat/textures-framebuffer` (issue `#5`, créée depuis `dev`)
+- **Branche active :** `feat/textures-framebuffer` (issue `#5`, **À tester / Valgrind (Review)**)
 - **Jalon courant :** `M2 — Rendu Logiciel & Textures` (M1 `#4` validé sur `main` `eae6e83`)
-- **Prochaine étape :** `#5` — Concevoir `include/renderer.h` / `src/renderer.c` (framebuffer CPU `Color*` + `UpdateTexture`) et `wallX`/`texX`/`texY` (80/20).
+- **Prochaine étape :** Valider `#5` au runtime (`./test_asan`), ouvrir PR vers `dev` (`Closes #5`), puis lancer `#6` (`feat/floor-ceiling-casting`).
 
 ## Architecture & Fichiers Actifs
 - **Gouvernance :** `AGENTS.md`, `docs/KANBAN.md`, `PROJECT_STATE.md`, `.gitignore`
 - **Obsidian :** `notes_vault/Projets/doomcast/{KANBAN.md,00-Synthese-doomcast.md}`
-- **Build :** `Makefile` (`all` -> `test`, `web` -> `index.html`, `clean`, `fclean`, `re`, `-Wall -Wextra -Werror`)
+- **Build :** `Makefile` (`all` -> `test`, `asan` -> `test_asan`, `valgrind`, `web`, `clean`, `fclean`, `re`, `-Wall -Wextra -Werror`)
 - **Core :**
-  - `include/game.h`, `src/game.c` (`SCREEN_W=1920`, `SCREEN_H=1200`, `updateDrawFrame`, boucle natif/WASM)
+  - `include/game.h`, `src/game.c` (`SCREEN_W=1920`, `SCREEN_H=1200`, `updateDrawFrame`, boucle natif/WASM avec `Renderer`)
+  - `include/renderer.h`, `src/renderer.c` (`TEX_SIZE=64`, `MAX_TEXTURES=4`, `TextureCPU`, `Renderer`, `initRenderer`, `freeRenderer`, `clearFrameBuffer`, `putPixel`, `presentFrameBuffer` via `DrawTexturePro`, `generateProceduralTextures`, `drawTexturedColumn`)
   - `include/map.h`, `src/map.c` (`MAP_WIDTH=20`, `MAP_HEIGHT=20`, `TILE_SIZE=8`, `extern int map[20][20]`)
   - `include/player.h`, `src/player.c` (`Player`, `initPlayer`, `movePlayer2`, `shootPlayer`)
-  - `include/raycaster.h`, `src/raycaster.c` (`castRays`, `drawWallSlice` — pas fixe `0.05f` actuel à faire évoluer avec `wallX`)
+  - `include/raycaster.h`, `src/raycaster.c` (`RayHit`, `castSingleRay` DDA + `wallX`, `castRays(Player*, Renderer*)`, `drawWallSlice`)
   - `include/hud.h`, `src/hud.c` (`drawHud`, `drawMinimap`, `drawWeapon`, `drawCrosshair`)
 - **Assets :** `assets/texture/wall-brick.png`
 

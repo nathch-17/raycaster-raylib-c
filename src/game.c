@@ -4,17 +4,22 @@
 #include "raycaster.h"
 #include <raylib.h>
 #include <stdlib.h>
+#include "renderer.h"
 
 #if defined(PLATFORM_WEB)
 #include <emscripten/emscripten.h>
 #endif
 
 static Player pl;
+static Renderer r;
+
 
 void updateDrawFrame(void) {
   BeginDrawing();
   ClearBackground(BLACK);
-  castRays(&pl);
+  clearFrameBuffer(&r, DARKGRAY, GRAY);
+  castRays(&pl,&r);
+  presentFrameBuffer(&r);
   movePlayer2(&pl);
   drawHud(&pl);
   EndDrawing();
@@ -23,6 +28,7 @@ void updateDrawFrame(void) {
 int main(void) {
 
   InitWindow(SCREEN_W, SCREEN_H, "mini jeu - basic window");
+  initRenderer(&r, SCREEN_W, SCREEN_H);
   initPlayer(&pl);
 
 #if defined(PLATFORM_WEB)
@@ -37,6 +43,7 @@ int main(void) {
     updateDrawFrame();
   }
 #endif
+freeRenderer(&r);
 
   CloseWindow();
   return EXIT_SUCCESS;
