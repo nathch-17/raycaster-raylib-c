@@ -2,9 +2,9 @@
 
 - **Projet :** `doomcast` (Moteur Raycaster 2.5D en C / Raylib / GNU Make / Emscripten)
 - **Dépôt :** `https://github.com/nathch-17/raycaster-raylib-c` (`main` <- `dev` <- `feat/*`) · **Project `#4` :** `https://github.com/users/nathch-17/projects/4`
-- **Branche active :** `feat/textures-framebuffer` (issue `#5`, **À tester / Valgrind (Review)**)
-- **Jalon courant :** `M2 — Rendu Logiciel & Textures` (M1 `#4` validé sur `main` `eae6e83`)
-- **Prochaine étape :** Valider `#5` au runtime (`./test_asan`), ouvrir PR vers `dev` (`Closes #5`), puis lancer `#6` (`feat/floor-ceiling-casting`).
+- **Branche active :** `feat/floor-ceiling-casting` (issue `#6`, **En cours (In Progress)**)
+- **Jalon courant :** `M2 — Rendu Logiciel & Textures` (M1 `#4` validé sur `main` `eae6e83` ; `#5` mergé via `PR #11`)
+- **Prochaine étape :** Implémenter Zone A de `#6` (textures procédurales sol/plafond `textures[1..2]` + `castFloorCeiling` scanline dans `src/raycaster.c`), puis passer le gate `make re` + ASan/Valgrind avant PR vers `dev` (`Closes #6`).
 
 ## Architecture & Fichiers Actifs
 - **Gouvernance :** `AGENTS.md`, `docs/KANBAN.md`, `PROJECT_STATE.md`, `.gitignore`
@@ -21,7 +21,7 @@
 
 ## Roadmap Résumée
 - **M1 — Socle Moteur 3D :** Terminé (`main` `eae6e83`)
-- **M2 — Rendu Logiciel & Textures :** En cours (`feat/textures-framebuffer`, puis `feat/floor-ceiling-casting`, `feat/png-asset-loader`)
+- **M2 — Rendu Logiciel & Textures :** En cours (`#5` terminé `PR #11`, `#6` en cours sur `feat/floor-ceiling-casting`, `#7` en backlog `feat/png-asset-loader`)
 - **M3 — Architecture Système & Outillage :** Backlog (`feat/map-loader`, `feat/telemetry-hud`)
 - **M4 — Déploiement Portfolio :** Backlog (`feat/wasm-demo`)
 
