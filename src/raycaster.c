@@ -118,7 +118,7 @@ void castFloorCeiling(Player *pl, Renderer *r){
 
 
     float rayDirX0 = (dirX - planeX);
-    float rayDirY0 = (dirY - planeX);
+    float rayDirY0 = (dirY - planeY);
 
     float rayDirX1 = (dirX + planeX);
     float rayDirY1 = (dirY + planeY);
@@ -137,7 +137,7 @@ void castFloorCeiling(Player *pl, Renderer *r){
 
         float floorStepX = (rowDist/ r->width)*(rayDirX1 - rayDirX0);
         float floorStepY = (rowDist / r->width)* (rayDirY1 - rayDirY0);
-        float y_ceil = r->height -1 - y ;
+        int y_ceil = r->height -1 - y ;
 
 
         for(int x = 0 ; x < r->width -1;x++){
