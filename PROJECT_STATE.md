@@ -2,9 +2,9 @@
 
 - **Projet :** `doomcast` (Moteur Raycaster 2.5D en C / Raylib / GNU Make / Emscripten)
 - **Dépôt :** `https://github.com/nathch-17/raycaster-raylib-c` (`main` <- `dev` <- `feat/*`) · **Project `#4` :** `https://github.com/users/nathch-17/projects/4`
-- **Branche active :** `feat/floor-ceiling-casting` (issue `#6`, **En cours (In Progress)**)
+- **Branche active :** `feat/floor-ceiling-casting` (issue `#6`, **À tester / Valgrind (Review)**)
 - **Jalon courant :** `M2 — Rendu Logiciel & Textures` (M1 `#4` validé sur `main` `eae6e83` ; `#5` mergé via `PR #11`)
-- **Prochaine étape :** Implémenter Zone A de `#6` (textures procédurales sol/plafond `textures[1..2]` + `castFloorCeiling` scanline dans `src/raycaster.c`), puis passer le gate `make re` + ASan/Valgrind avant PR vers `dev` (`Closes #6`).
+- **Prochaine étape :** Contrôle visuel `./test_asan` pour `#6`, PR vers `dev` (`Closes #6`), puis lancer `#7` (`feat/png-asset-loader`).
 
 ## Architecture & Fichiers Actifs
 - **Gouvernance :** `AGENTS.md`, `docs/KANBAN.md`, `PROJECT_STATE.md`, `.gitignore`
@@ -15,7 +15,7 @@
   - `include/renderer.h`, `src/renderer.c` (`TEX_SIZE=64`, `MAX_TEXTURES=4`, `TextureCPU`, `Renderer`, `initRenderer`, `freeRenderer`, `clearFrameBuffer`, `putPixel`, `presentFrameBuffer` via `DrawTexturePro`, `generateProceduralTextures`, `drawTexturedColumn`)
   - `include/map.h`, `src/map.c` (`MAP_WIDTH=20`, `MAP_HEIGHT=20`, `TILE_SIZE=8`, `extern int map[20][20]`)
   - `include/player.h`, `src/player.c` (`Player`, `initPlayer`, `movePlayer2`, `shootPlayer`)
-  - `include/raycaster.h`, `src/raycaster.c` (`RayHit`, `castSingleRay` DDA + `wallX`, `castRays(Player*, Renderer*)`, `drawWallSlice`)
+  - `include/raycaster.h`, `src/raycaster.c` (`RayHit`, `castSingleRay` DDA + `wallX`, `castRays(Player*, Renderer*)`, `castFloorCeiling(Player*, Renderer*)`)
   - `include/hud.h`, `src/hud.c` (`drawHud`, `drawMinimap`, `drawWeapon`, `drawCrosshair`)
 - **Assets :** `assets/texture/wall-brick.png`
 

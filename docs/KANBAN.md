@@ -30,15 +30,16 @@
 
 ## En cours (In Progress)
 
-- [ ] **#6 [M2] `feat/floor-ceiling-casting`** *(Branche active depuis `dev`)* — Raycasting horizontal des sols et plafonds texturés dans le framebuffer CPU. ([Issue #6](https://github.com/nathch-17/raycaster-raylib-c/issues/6))
-  - **Zone A (Noyau Dur utilisateur) :** Textures procédurales sol/plafond `textures[1..2]` (`src/renderer.c`), plan caméra + scanline `castFloorCeiling` (`include/raycaster.h`, `src/raycaster.c`), intégration dans `src/game.c` avant `castRays`.
-  - **Zone B (Plomberie IA après Zone A) :** Benchmarks scanline, revue/gate `make re` + ASan/Valgrind, fiche Obsidian.
+*(Aucune carte en cours d'implémentation — `#6` est en revue/tests ci-dessous.)*
 
 ---
 
 ## À tester / Valgrind (Review)
 
-*(Aucune carte en revue actuellement.)*
+- [ ] **#6 [M2] `feat/floor-ceiling-casting`** *(Branche active — PR vers `dev` à ouvrir après contrôle visuel)* — Raycasting horizontal des sols et plafonds texturés dans le framebuffer CPU. ([Issue #6](https://github.com/nathch-17/raycaster-raylib-c/issues/6))
+  - **Zone A (Noyau Dur utilisateur) :** `generateProceduralTextures` (`textures[1..2]`), `castFloorCeiling` (`include/raycaster.h`, `src/raycaster.c`), intégration avant `castRays` dans `src/game.c`.
+  - **Zone B (Plomberie IA) :** Test unitaire headless + micro-benchmark ASan/UBSan (`23.420 ms/frame` sous `-O1` ASan/UBSan en `1920x1200`), fiche Obsidian `02-Floor-Ceiling-Casting.md`.
+  - **Gate vérifié :** `make re` (`-Wall -Wextra -Werror`), `make asan` et test headless ASan/UBSan OK (`0` fuite, `0` UB ; `valgrind` absent sur la machine) — reste validation visuelle `./test_asan` avant merge vers `dev`.
 
 ---
 
