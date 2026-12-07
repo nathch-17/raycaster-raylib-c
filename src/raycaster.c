@@ -4,6 +4,7 @@
 #include "renderer.h"
 #include <math.h>
 #include <raylib.h>
+#include <stddef.h>
 
 
 static RayHit castSingleRay(const Player *pl, float ray_angle){
@@ -87,23 +88,6 @@ if(!hit){
 
   return rayHit;
 }
-
-void drawWallSlice(float wall_height, int x) {
-  int screenHeight = GetScreenHeight();
-
-  int draw_start = (screenHeight / 2) - (wall_height / 2);
-  int draw_end = (screenHeight / 2) + (wall_height / 2);
-
-  if (draw_start < 0) {
-    draw_start = 0;
-  }
-  if (draw_end >= screenHeight) {
-    draw_end = screenHeight - 1;
-  }
-
-  DrawLine(x, draw_start, x, draw_end, BLUE);
-}
-
 void castRays(Player *pl, Renderer *r) {
 
   int screenWidth = r->width;
@@ -121,4 +105,62 @@ void castRays(Player *pl, Renderer *r) {
       drawTexturedColumn(r, i, wall_height,hit.wallX, hit.side);
 
       }
+}
+void castFloorCeiling(Player *pl, Renderer *r){
+
+    if(r == NULL || pl == NULL || r->pixels == NULL) return;
+
+    float dirX = cosf(pl->angle);
+    float dirY = sinf(pl->angle);
+
+    float planeX = (-dirY * tanf(PI/6.0f));
+    float planeY = (dirX*tanf(PI/6.0f));
+
+
+    float rayDirX0 = (dirX - planeX);
+    float rayDirY0 = (dirY - planeX);
+
+    float rayDirX1 = (dirX + planeX);
+    float rayDirY1 = (dirY + planeY);
+
+
+
+    float posZ = 0.5 * r->height;
+
+    for(int y = r->height / 2 + 1;y < r->height -1; y++){
+
+        float p = y - posZ;
+        float rowDist = posZ/p;
+
+        float floorX = pl->pos_x + rowDist * rayDirX0;
+        float floorY = pl->pos_y + rowDist * rayDirY0;
+
+        float floorStepX = (rowDist/ r->width)*(rayDirX1 - rayDirX0);
+        float floorStepY = (rowDist / r->width)* (rayDirY1 - rayDirY0);
+        float y_ceil = r->height -1 - y ;
+
+
+        for(int x = 0 ; x < r->width -1;x++){
+
+
+            float fracX = floorX - floorf(floorX);
+            float fracY = floorY - floorf(floorY);
+
+
+            int tx = (int)(fracX * TEX_SIZE) & (TEX_SIZE - 1);
+            int ty = (int)(fracY * TEX_SIZE) & (TEX_SIZE -1);
+
+            floorX += floorStepX;
+            floorY += floorStepY;
+
+            Color c1 = r->textures[1].pixels[ty * TEX_SIZE +  tx];
+            Color c2 = r->textures[2].pixels[ty * TEX_SIZE +  tx];
+
+            putPixel(r, x, y, c1);
+            putPixel(r,x,y_ceil,c2);
+        }
+
+
+    }
+
 }

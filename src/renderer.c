@@ -21,21 +21,22 @@ void generateProceduralTextures(Renderer *r){
 
     for(int ty = 0;ty< TEX_SIZE;ty++){
         for(int tx = 0;tx< TEX_SIZE;tx++){
+            int idx = ty * TEX_SIZE + tx;
 
             if(ty == 0 || ty == TEX_SIZE-1 || tx == 0 || tx == TEX_SIZE-1){
-                r->textures[0].pixels[ty*r->textures[0].width+tx] = RED;
-                 r->textures[1].pixels[ty*r->textures[0].width+tx] = RED;
-                  r->textures[2].pixels[ty*r->textures[0].width+tx] = GREEN;
+                r->textures[0].pixels[idx] = RED;
+                 r->textures[1].pixels[idx] = RED;
+                  r->textures[2].pixels[idx] = GREEN;
             }
             else if( ((ty / 8) + (tx / 8))%2  == 0){
-                r->textures[0].pixels[ty*r->textures[0].width+tx] = BLACK;
-                r->textures[1].pixels[ty*r->textures[0].width+tx] = DARKGRAY;
-                r->textures[2].pixels[ty*r->textures[0].width+tx] = DARKBROWN;
+                r->textures[0].pixels[idx] = BLACK;
+                r->textures[1].pixels[idx] = DARKGRAY;
+                r->textures[2].pixels[idx] = DARKBROWN;
             }else{
 
-                r->textures[0].pixels[ty*r->textures[0].width+tx] = WHITE;
-                r->textures[1].pixels[ty*r->textures[0].width+tx] = GRAY;
-                r->textures[2].pixels[ty*r->textures[0].width+tx] = BROWN;
+                r->textures[0].pixels[idx] = WHITE;
+                r->textures[1].pixels[idx] = GRAY;
+                r->textures[2].pixels[idx] = BROWN;
             }
         }
     }

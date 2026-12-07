@@ -18,6 +18,7 @@ void updateDrawFrame(void) {
   BeginDrawing();
   ClearBackground(BLACK);
   clearFrameBuffer(&r, DARKGRAY, GRAY);
+  castFloorCeiling(&pl, &r);
   castRays(&pl,&r);
   presentFrameBuffer(&r);
   movePlayer2(&pl);
