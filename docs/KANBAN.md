@@ -17,8 +17,6 @@
 
 ## À faire (Backlog)
 
-- [ ] **#6 [M2] `feat/floor-ceiling-casting`** — Raycasting horizontal des sols et plafonds texturés dans le framebuffer CPU.
-  - *Branche cible :* `feat/floor-ceiling-casting` (depuis `dev`) · [Issue #6](https://github.com/nathch-17/raycaster-raylib-c/issues/6)
 - [ ] **#7 [M2] `feat/png-asset-loader`** — Chargement de textures PNG externes depuis `assets/textures/` *(harmoniser `assets/texture/wall-brick.png`)* avec libération propre (`UnloadImage` / `free`).
   - *Branche cible :* `feat/png-asset-loader` (depuis `dev`) · [Issue #7](https://github.com/nathch-17/raycaster-raylib-c/issues/7)
 - [ ] **#8 [M3] `feat/map-loader`** — Parseur de cartes externes `.map` (texte puis binaire) avec allocation dynamique (`malloc`/`realloc`) et gestion stricte des erreurs d'E/S.
@@ -32,19 +30,19 @@
 
 ## En cours (In Progress)
 
-*(Aucune carte en cours d'implémentation — `#5` est en revue/tests ci-dessous.)*
+- [ ] **#6 [M2] `feat/floor-ceiling-casting`** *(Branche active depuis `dev`)* — Raycasting horizontal des sols et plafonds texturés dans le framebuffer CPU. ([Issue #6](https://github.com/nathch-17/raycaster-raylib-c/issues/6))
+  - **Zone A (Noyau Dur utilisateur) :** Textures procédurales sol/plafond `textures[1..2]` (`src/renderer.c`), plan caméra + scanline `castFloorCeiling` (`include/raycaster.h`, `src/raycaster.c`), intégration dans `src/game.c` avant `castRays`.
+  - **Zone B (Plomberie IA après Zone A) :** Benchmarks scanline, revue/gate `make re` + ASan/Valgrind, fiche Obsidian.
 
 ---
 
 ## À tester / Valgrind (Review)
 
-- [ ] **#5 [M2] `feat/textures-framebuffer`** *(Branche active — PR vers `dev` à ouvrir après contrôle runtime)* — `include/renderer.h`, `src/renderer.c`, `DrawTexturePro`, textures procédurales `64x64`, DDA + `wallX` / `texX` / `texY` dans `raycaster.c`. ([Issue #5](https://github.com/nathch-17/raycaster-raylib-c/issues/5))
-  - **Zone A (Noyau Dur utilisateur) :** Implémentée (`initRenderer`, `freeRenderer`, `clearFrameBuffer`, `putPixel`, `presentFrameBuffer`, `generateProceduralTextures`, `drawTexturedColumn`, `castSingleRay`).
-  - **Zone B (Plomberie IA) :** `Makefile` mis à jour (`make asan`, `make valgrind`).
-  - **Gate vérifié :** `make re` (`-Wall -Wextra -Werror`) et `make asan` compilent sans warning ; reste validation runtime interactive `./test_asan` (ou `valgrind` si installé) avant merge vers `dev`.
+*(Aucune carte en revue actuellement.)*
 
 ---
 
 ## Terminé (Done)
 
+- [x] **#5 [M2] `feat/textures-framebuffer`** (`PR #11` mergée dans `dev` & `main`) — `include/renderer.h`, `src/renderer.c`, `DrawTexturePro`, textures procédurales `64x64`, DDA + `wallX` / `texX` / `texY` dans `src/raycaster.c`. ([Issue #5](https://github.com/nathch-17/raycaster-raylib-c/issues/5))
 - [x] **#4 [M1] Socle Moteur 3D** (`main` `eae6e83`) — Boucle DDA / raycasting de base, rendu murs unis, collisions glissantes, minimap 2D *(+ tir hitscan, HUD minimal et portage Web initial compilant sous `-Wall -Wextra -Werror`)*. ([Issue #4](https://github.com/nathch-17/raycaster-raylib-c/issues/4))

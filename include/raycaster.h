@@ -17,6 +17,7 @@ typedef struct {
 
 void drawWallSlice(float wall_height, int x );
 void castRays(Player *pl, Renderer *r);
+void castFloorCeiling(Player * pl, Renderer *r);
 
 
 #endif
