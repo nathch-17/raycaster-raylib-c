@@ -2,9 +2,9 @@
 
 - **Projet :** `doomcast` (Moteur Raycaster 2.5D en C / Raylib / GNU Make / Emscripten)
 - **Dépôt :** `https://github.com/nathch-17/raycaster-raylib-c` (`main` <- `dev` <- `feat/*`) · **Project `#4` :** `https://github.com/users/nathch-17/projects/4`
-- **Branche active :** `feat/floor-ceiling-casting` (issue `#6`, **À tester / Valgrind (Review)**)
-- **Jalon courant :** `M2 — Rendu Logiciel & Textures` (M1 `#4` validé sur `main` `eae6e83` ; `#5` mergé via `PR #11`)
-- **Prochaine étape :** Contrôle visuel `./test_asan` pour `#6`, PR vers `dev` (`Closes #6`), puis lancer `#7` (`feat/png-asset-loader`).
+- **Branche active :** `feat/png-asset-loader` (issue `#7`, **En cours (In Progress)**)
+- **Jalon courant :** `M2 — Rendu Logiciel & Textures` (M1 `#4` sur `main` `eae6e83` ; `#5` `PR #11` & `#6` `PR #14`/`#15` mergées sur `dev`)
+- **Prochaine étape :** Implémenter Zone A du chargeur PNG (`include/renderer.h`, `src/renderer.c`), puis tests headless ASan/UBSan et `--preload-file` Web.
 
 ## Architecture & Fichiers Actifs
 - **Gouvernance :** `AGENTS.md`, `docs/KANBAN.md`, `PROJECT_STATE.md`, `.gitignore`
@@ -17,11 +17,11 @@
   - `include/player.h`, `src/player.c` (`Player`, `initPlayer`, `movePlayer2`, `shootPlayer`)
   - `include/raycaster.h`, `src/raycaster.c` (`RayHit`, `castSingleRay` DDA + `wallX`, `castRays(Player*, Renderer*)`, `castFloorCeiling(Player*, Renderer*)`)
   - `include/hud.h`, `src/hud.c` (`drawHud`, `drawMinimap`, `drawWeapon`, `drawCrosshair`)
-- **Assets :** `assets/texture/wall-brick.png`
+- **Assets :** `assets/textures/{walls,flats}/` (16 PNG `64x64` RGBA + `CREDITS.md`)
 
 ## Roadmap Résumée
 - **M1 — Socle Moteur 3D :** Terminé (`main` `eae6e83`)
-- **M2 — Rendu Logiciel & Textures :** En cours (`#5` terminé `PR #11`, `#6` en cours sur `feat/floor-ceiling-casting`, `#7` en backlog `feat/png-asset-loader`)
+- **M2 — Rendu Logiciel & Textures :** En cours (`#5` `PR #11`, `#6` `PR #14`/`#15` sur `dev`, `#7` en cours sur `feat/png-asset-loader`)
 - **M3 — Architecture Système & Outillage :** Backlog (`feat/map-loader`, `feat/telemetry-hud`)
 - **M4 — Déploiement Portfolio :** Backlog (`feat/wasm-demo`)
 

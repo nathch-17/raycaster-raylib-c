@@ -17,8 +17,6 @@
 
 ## À faire (Backlog)
 
-- [ ] **#7 [M2] `feat/png-asset-loader`** — Chargement de textures PNG externes depuis `assets/textures/` *(harmoniser `assets/texture/wall-brick.png`)* avec libération propre (`UnloadImage` / `free`).
-  - *Branche cible :* `feat/png-asset-loader` (depuis `dev`) · [Issue #7](https://github.com/nathch-17/raycaster-raylib-c/issues/7)
 - [ ] **#8 [M3] `feat/map-loader`** — Parseur de cartes externes `.map` (texte puis binaire) avec allocation dynamique (`malloc`/`realloc`) et gestion stricte des erreurs d'E/S.
   - *Branche cible :* `feat/map-loader` (depuis `dev`) · [Issue #8](https://github.com/nathch-17/raycaster-raylib-c/issues/8)
 - [ ] **#9 [M3] `feat/telemetry-hud`** — Overlay `F3` (`clock_gettime` pour `raycast_ms` / `render_ms`, compteur mémoire tas).
@@ -30,20 +28,21 @@
 
 ## En cours (In Progress)
 
-*(Aucune carte en cours d'implémentation — `#6` est en revue/tests ci-dessous.)*
+- [ ] **#7 [M2] `feat/png-asset-loader`** *(Branche active `feat/png-asset-loader`)* — Chargement de textures PNG externes depuis `assets/textures/` dans des tampons CPU `Color *` avec fallback et libération propre. ([Issue #7](https://github.com/nathch-17/raycaster-raylib-c/issues/7))
+  - **Assets :** 16 PNG `64x64` RGBA en place dans `assets/textures/{walls,flats}/` + `CREDITS.md` (modifications locales à commiter).
+  - **Zone A (Noyau Dur utilisateur) :** `TextureCPU` (`Color *pixels` dynamique), `loadTextureFromPNG`, `freeTextureCPU`, fallback procédural si `img.data == NULL`, intégration `initRenderer`/`freeRenderer` et garde-fous `pixels != NULL`.
+  - **Zone B (Plomberie IA après Zone A) :** tests headless ASan/UBSan, adaptation `Makefile` (`web` `--preload-file assets`), fiche Obsidian.
 
 ---
 
 ## À tester / Valgrind (Review)
 
-- [ ] **#6 [M2] `feat/floor-ceiling-casting`** *(Branche active — PR vers `dev` à ouvrir après contrôle visuel)* — Raycasting horizontal des sols et plafonds texturés dans le framebuffer CPU. ([Issue #6](https://github.com/nathch-17/raycaster-raylib-c/issues/6))
-  - **Zone A (Noyau Dur utilisateur) :** `generateProceduralTextures` (`textures[1..2]`), `castFloorCeiling` (`include/raycaster.h`, `src/raycaster.c`), intégration avant `castRays` dans `src/game.c`.
-  - **Zone B (Plomberie IA) :** Test unitaire headless + micro-benchmark ASan/UBSan (`23.420 ms/frame` sous `-O1` ASan/UBSan en `1920x1200`), fiche Obsidian `02-Floor-Ceiling-Casting.md`.
-  - **Gate vérifié :** `make re` (`-Wall -Wextra -Werror`), `make asan` et test headless ASan/UBSan OK (`0` fuite, `0` UB ; `valgrind` absent sur la machine) — reste validation visuelle `./test_asan` avant merge vers `dev`.
+*(Aucune carte en revue actuellement.)*
 
 ---
 
 ## Terminé (Done)
 
+- [x] **#6 [M2] `feat/floor-ceiling-casting`** (`PR #14` & `PR #15` mergées dans `dev`) — Raycasting horizontal des sols et plafonds texturés (`castFloorCeiling` dans `src/raycaster.c`, `textures[1..2]` dans `src/renderer.c`, test & benchmark ASan/UBSan `23.420 ms/frame`). ([Issue #6](https://github.com/nathch-17/raycaster-raylib-c/issues/6))
 - [x] **#5 [M2] `feat/textures-framebuffer`** (`PR #11` mergée dans `dev` & `main`) — `include/renderer.h`, `src/renderer.c`, `DrawTexturePro`, textures procédurales `64x64`, DDA + `wallX` / `texX` / `texY` dans `src/raycaster.c`. ([Issue #5](https://github.com/nathch-17/raycaster-raylib-c/issues/5))
 - [x] **#4 [M1] Socle Moteur 3D** (`main` `eae6e83`) — Boucle DDA / raycasting de base, rendu murs unis, collisions glissantes, minimap 2D *(+ tir hitscan, HUD minimal et portage Web initial compilant sous `-Wall -Wextra -Werror`)*. ([Issue #4](https://github.com/nathch-17/raycaster-raylib-c/issues/4))
