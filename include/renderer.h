@@ -12,7 +12,6 @@ typedef enum {TEX_WALL = 0,TEX_FLOOR =  1,TEX_CEIL = 2 } TextureId ;
 typedef struct {
     int width;
     int height;
-    TextureId texId;
     Color *pixels;
 
 

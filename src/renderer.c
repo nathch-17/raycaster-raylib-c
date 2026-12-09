@@ -4,6 +4,7 @@
 
 #include <stddef.h>
 #include <stdlib.h>
+#include <string.h>
 
 void generateProceduralTextures(Renderer *r){
     if(r == NULL)return;
@@ -164,19 +165,48 @@ void drawTexturedColumn(Renderer *r, int x, float wall_height, float wallX, int 
   }
 }
 
-bool loadTextureFromPNG(TextureCPU *tex, const char *path);
-
 void freeTextureCPU(TextureCPU *tex){
     if(tex == NULL) return;
 
     free(tex->pixels);
     tex->pixels = NULL;
-    if(tex->texId != 0){
-
-    tex->pixels = 0;
-
     tex->height = 0;
     tex->width = 0;
-    tex->texId = 0;
+}
+
+bool loadTextureFromPNG(TextureCPU *tex, const char *path){
+
+    if(tex == NULL || path == NULL) return false;
+
+    Image img = LoadImage(path);
+    if(img.data == NULL) return false;
+
+    if(img.width != TEX_SIZE || img.height != TEX_SIZE) ImageResizeNN(&img, TEX_SIZE, TEX_SIZE);
+
+    Color *raw = LoadImageColors(img);
+    int w = img.width;
+    int h = img.height;
+    UnloadImage(img);
+    if(raw == NULL) return false;
+
+    Color *buff = calloc((size_t)w * (size_t)h, sizeof(Color));
+    if(buff == NULL){
+        UnloadImageColors(raw);
+        return false;
+    }else{
+        memcpy(buff, raw, (size_t)w * (size_t)h * sizeof(Color));
+        UnloadImageColors(raw);
     }
+
+   freeTextureCPU(tex);
+   tex->pixels = buff;
+   tex->width = w;
+   tex->height = h;
+   return true;
+
+
+
+
+
+
 }
