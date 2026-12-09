@@ -28,16 +28,16 @@
 
 ## En cours (In Progress)
 
-- [ ] **#7 [M2] `feat/png-asset-loader`** *(Branche active `feat/png-asset-loader`)* — Chargement de textures PNG externes depuis `assets/textures/` dans des tampons CPU `Color *` avec fallback et libération propre. ([Issue #7](https://github.com/nathch-17/raycaster-raylib-c/issues/7))
-  - **Assets :** 16 PNG `64x64` RGBA en place dans `assets/textures/{walls,flats}/` + `CREDITS.md` (modifications locales à commiter).
-  - **Zone A (Noyau Dur utilisateur) :** `TextureCPU` (`Color *pixels` dynamique), `loadTextureFromPNG`, `freeTextureCPU`, fallback procédural si `img.data == NULL`, intégration `initRenderer`/`freeRenderer` et garde-fous `pixels != NULL`.
-  - **Zone B (Plomberie IA après Zone A) :** tests headless ASan/UBSan, adaptation `Makefile` (`web` `--preload-file assets`), fiche Obsidian.
+*(Aucune carte en cours d'implémentation — `#7` est en revue/tests ci-dessous.)*
 
 ---
 
 ## À tester / Valgrind (Review)
 
-*(Aucune carte en revue actuellement.)*
+- [ ] **#7 [M2] `feat/png-asset-loader`** *(Branche active `feat/png-asset-loader` — prêt pour commit & PR vers `dev`)* — Chargement de textures PNG externes depuis `assets/textures/` dans des tampons CPU `Color *` avec fallback et libération propre. ([Issue #7](https://github.com/nathch-17/raycaster-raylib-c/issues/7))
+  - **Zone A (Noyau Dur utilisateur) :** `TextureCPU` (`Color *pixels` dynamique), `enum TextureId`, `loadTextureFromPNG`, `freeTextureCPU`, `generateFallBackTexture`, intégration `initRenderer`/`freeRenderer`, gardes `pixels == NULL` dans `drawTexturedColumn`/`castFloorCeiling`.
+  - **Zone B (Plomberie IA) :** `tests/test_png_loader.c` (`make test-assets`, 16 PNG + resize 128->64 + erreurs + fallback + double-free + gardes `NULL` + rendu headless), `make check-assets`, `--preload-file assets` dans `web`, fiche Obsidian `03-Gestion-Memoire-Et-Textures.md`.
+  - **Gate vérifié :** `make re` (`-Wall -Wextra -Werror`), `make asan`, `make check-assets` (`16` PNG) et `make test-assets` (ASan/LSan + UBSan) OK (`0` warning, `0` fuite, `0` UB ; `valgrind` et `emcc` absents sur la machine).
 
 ---
 

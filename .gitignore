@@ -37,5 +37,7 @@ Thumbs.db
 # --- Tests et Logs ---
 *.log
 tests/actual_output/
+test_asan
+tests/test_png_loader
 
 compile_commands.json

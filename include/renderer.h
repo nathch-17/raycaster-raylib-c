@@ -31,11 +31,12 @@ void freeRenderer(Renderer *r);
 void clearFrameBuffer(Renderer *r, Color ceiling, Color floor);
 void putPixel(Renderer *r, int x, int y, Color color);
 void presentFrameBuffer(Renderer *r);
-void generateProceduralTextures(Renderer *r);
+
 void drawTexturedColumn(Renderer *r, int x, float wall_height, float wallX, int side);
 
 bool loadTextureFromPNG(TextureCPU *tex, const char *path);
 void freeTextureCPU(TextureCPU *tex);
+bool generateFallBackTexture(TextureCPU *tex,TextureId id);
 
 
 #endif

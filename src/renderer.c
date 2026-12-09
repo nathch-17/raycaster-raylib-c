@@ -6,49 +6,14 @@
 #include <stdlib.h>
 #include <string.h>
 
-void generateProceduralTextures(Renderer *r){
-    if(r == NULL)return;
-    r->textures[0].width = TEX_SIZE;
-    r->textures[0].height = TEX_SIZE;
-
-    r->textures[1].width = TEX_SIZE;
-    r->textures[1].height = TEX_SIZE;
-
-    r->textures[2].width = TEX_SIZE;
-    r->textures[2].height = TEX_SIZE;
-
-
-
-
-    for(int ty = 0;ty< TEX_SIZE;ty++){
-        for(int tx = 0;tx< TEX_SIZE;tx++){
-            int idx = ty * TEX_SIZE + tx;
-
-            if(ty == 0 || ty == TEX_SIZE-1 || tx == 0 || tx == TEX_SIZE-1){
-                r->textures[0].pixels[idx] = RED;
-                 r->textures[1].pixels[idx] = RED;
-                  r->textures[2].pixels[idx] = GREEN;
-            }
-            else if( ((ty / 8) + (tx / 8))%2  == 0){
-                r->textures[0].pixels[idx] = BLACK;
-                r->textures[1].pixels[idx] = DARKGRAY;
-                r->textures[2].pixels[idx] = DARKBROWN;
-            }else{
-
-                r->textures[0].pixels[idx] = WHITE;
-                r->textures[1].pixels[idx] = GRAY;
-                r->textures[2].pixels[idx] = BROWN;
-            }
-        }
-    }
-}
-
-
-
 bool initRenderer(Renderer *r, int width, int height){
     if(r == NULL || width <= 0 || height <= 0){
+
         return false;
     }
+     memset(r, 0, sizeof(*r));
+
+
     if((r->pixels = calloc((size_t)width * (size_t)height,sizeof(Color) )) == NULL)
         return false;
 /*Création de texture GPU vierge*/
@@ -64,7 +29,25 @@ if(r->texture.id == 0){
     r->pixels = NULL;
     return false;
 }
-generateProceduralTextures(r);
+if (!loadTextureFromPNG(&r->textures[TEX_WALL], "assets/textures/walls/wall_bricks_rust.png")) {
+    if (!generateFallBackTexture(&r->textures[TEX_WALL], TEX_WALL)) {
+        freeRenderer(r);
+        return false;
+    }
+}
+if (!loadTextureFromPNG(&r->textures[TEX_FLOOR], "assets/textures/flats/floor_tile_gray.png")) {
+    if (!generateFallBackTexture(&r->textures[TEX_FLOOR], TEX_FLOOR)) {
+        freeRenderer(r);
+        return false;
+    }
+}
+if (!loadTextureFromPNG(&r->textures[TEX_CEIL], "assets/textures/flats/ceiling_panel_gray.png")) {
+    if (!generateFallBackTexture(&r->textures[TEX_CEIL], TEX_CEIL)) {
+        freeRenderer(r);
+        return false;
+    }
+}
+
 return true;
 
 }
@@ -82,8 +65,12 @@ void freeRenderer(Renderer *r){
         r->texture.id = 0;
 
 
-        r->width = 0;
-        r->height = 0;
+
+    }
+    r->width = 0;
+    r->height = 0;
+    for(int i = 0 ; i< MAX_TEXTURES; i ++){
+        freeTextureCPU(&r->textures[i]);
     }
 
 
@@ -127,6 +114,8 @@ void presentFrameBuffer(Renderer *r){
 
 void drawTexturedColumn(Renderer *r, int x, float wall_height, float wallX, int side){
 
+    if (r == NULL || r->pixels == NULL || r->textures[TEX_WALL].pixels == NULL) return;
+
     int texX;
     float step;
     float texPos;
@@ -154,7 +143,7 @@ void drawTexturedColumn(Renderer *r, int x, float wall_height, float wallX, int 
 
       texPos += step;
 
-      Color c = r->textures[0].pixels[texY * TEX_SIZE +  texX];
+      Color c = r->textures[TEX_WALL].pixels[texY * TEX_SIZE + texX];
 
       if(side == 1){
           c.r /= 2; c.g /= 2; c.b /= 2;
@@ -172,6 +161,8 @@ void freeTextureCPU(TextureCPU *tex){
     tex->pixels = NULL;
     tex->height = 0;
     tex->width = 0;
+
+
 }
 
 bool loadTextureFromPNG(TextureCPU *tex, const char *path){
@@ -204,9 +195,60 @@ bool loadTextureFromPNG(TextureCPU *tex, const char *path){
    tex->height = h;
    return true;
 
+}
+bool generateFallBackTexture(TextureCPU *tex, TextureId id){
+    if(tex == NULL) return false;
+
+    Color *buff = calloc((size_t) TEX_SIZE * (size_t)TEX_SIZE,sizeof(Color));
+    if(buff == NULL)return false;
+
+    Color border;
+    Color c_even;
+    Color c_odd;
+
+    switch (id) {
+        case TEX_WALL:
+            border = RED;
+            c_even = BLACK;
+            c_odd  = WHITE;
+            break;
+        case TEX_FLOOR:
+            /* affecte border, c_even, c_odd pour le sol */
+            border = GREEN;
+            c_even = DARKGRAY;
+            c_odd = GRAY;
+            break;
+        case TEX_CEIL:
+            /* affecte border, c_even, c_odd pour le plafond */
+            border = GREEN;
+            c_even = DARKBROWN;
+            c_odd = BROWN;
+            break;
+        default:
+            /* couleur de secours si id est inconnu (ex. MAGENTA / BLACK) */
+            border = BLACK;
+            c_even = BLACK;
+            c_odd = BLACK;
+            break;
+    }
 
 
+    for(int ty = 0; ty < TEX_SIZE; ty ++){
+        for(int tx = 0; tx < TEX_SIZE; tx ++){
+            int idx = ty * TEX_SIZE + tx;
+            if(ty == 0 || ty == TEX_SIZE-1 || tx == 0 || tx == TEX_SIZE-1){
+                    buff[idx] = border;
+            }else if( ((ty / 8) + (tx / 8))%2  == 0){
+                    buff[idx] = c_even;
+            }else{
+                buff[idx] = c_odd;
+            }
+        }
+    }
+    freeTextureCPU(tex);
+    tex->pixels = buff;
+    tex->width = TEX_SIZE;
+    tex->height = TEX_SIZE;
 
-
-
+    return true;
 }
