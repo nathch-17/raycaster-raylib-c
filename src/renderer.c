@@ -52,6 +52,7 @@ bool initRenderer(Renderer *r, int width, int height){
         return false;
 /*Création de texture GPU vierge*/
 Image img = GenImageColor(width,height, BLACK);
+
 r->texture = LoadTextureFromImage(img);
 r->width = width;
 r->height = height;
@@ -161,7 +162,21 @@ void drawTexturedColumn(Renderer *r, int x, float wall_height, float wallX, int 
 
 
   }
+}
 
+bool loadTextureFromPNG(TextureCPU *tex, const char *path);
 
+void freeTextureCPU(TextureCPU *tex){
+    if(tex == NULL) return;
 
+    free(tex->pixels);
+    tex->pixels = NULL;
+    if(tex->texId != 0){
+
+    tex->pixels = 0;
+
+    tex->height = 0;
+    tex->width = 0;
+    tex->texId = 0;
+    }
 }
