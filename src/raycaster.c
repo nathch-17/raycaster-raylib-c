@@ -108,7 +108,8 @@ void castRays(Player *pl, Renderer *r) {
 }
 void castFloorCeiling(Player *pl, Renderer *r){
 
-    if(r == NULL || pl == NULL || r->pixels == NULL) return;
+    if (r == NULL || pl == NULL || r->pixels == NULL ||
+        r->textures[TEX_FLOOR].pixels == NULL || r->textures[TEX_CEIL].pixels == NULL) return;
 
     float dirX = cosf(pl->angle);
     float dirY = sinf(pl->angle);
@@ -153,8 +154,8 @@ void castFloorCeiling(Player *pl, Renderer *r){
             floorX += floorStepX;
             floorY += floorStepY;
 
-            Color c1 = r->textures[1].pixels[ty * TEX_SIZE +  tx];
-            Color c2 = r->textures[2].pixels[ty * TEX_SIZE +  tx];
+            Color c1 = r->textures[TEX_FLOOR].pixels[ty * TEX_SIZE + tx];
+            Color c2 = r->textures[TEX_CEIL].pixels[ty * TEX_SIZE + tx];
 
             putPixel(r, x, y, c1);
             putPixel(r,x,y_ceil,c2);
