@@ -1,3 +1,4 @@
+#include "map.h"
 #include "player.h"
 #include "raycaster.h"
 #include "renderer.h"
@@ -146,13 +147,17 @@ static void testHeadlessRendererPipeline(void) {
     assert(loadTextureFromPNG(&r.textures[TEX_CEIL],
                               "assets/textures/flats/ceiling_panel_gray.png") == true);
 
+    Map map = {0};
+    assert(loadMapText(&map, "assets/maps/level1.map") == true);
+
     Player pl;
     initPlayer(&pl);
 
     clearFrameBuffer(&r, DARKGRAY, GRAY);
     castFloorCeiling(&pl, &r);
-    castRays(&pl, &r);
+    castRays(&pl, &r, &map);
 
+    freeMap(&map);
     /* Double freeRenderer : idempotence et 0 fuite ASan/LSan */
     freeRenderer(&r);
     freeRenderer(&r);

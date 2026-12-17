@@ -9,16 +9,14 @@
 | Jalon | Intitulé | Statut | Issues / Branches | Critère de validation (DoD) |
 | :---: | :--- | :---: | :--- | :--- |
 | **M1** | Socle Moteur 3D | Terminé (Done) | `#4` · `main` (`eae6e83`) | Boucle raycasting/DDA de base, murs unis, collisions glissantes, minimap 2D, `make re` propre |
-| **M2** | Rendu Logiciel & Textures | En cours | `#5` (`feat/textures-framebuffer`), `#6` (`feat/floor-ceiling-casting`), `#7` (`feat/png-asset-loader`) | Framebuffer CPU + `UpdateTexture`, murs/sols/plafonds texturés, PNG chargés, 0 fuite Valgrind |
-| **M3** | Architecture Système & Outillage | Backlog | `#8` (`feat/map-loader`), `#9` (`feat/telemetry-hud`) | Cartes `.map` dynamiques (`malloc`/`realloc`) + erreurs E/S strictes + HUD `F3` (`clock_gettime`) |
+| **M2** | Rendu Logiciel & Textures | Terminé sur `dev` (prêt pour `main`) | `#5` (`feat/textures-framebuffer`), `#6` (`feat/floor-ceiling-casting`), `#7` (`feat/png-asset-loader`) | Framebuffer CPU + `UpdateTexture`, murs/sols/plafonds texturés, PNG chargés, 0 fuite Valgrind |
+| **M3** | Architecture Système & Outillage | En cours | `#8` (`feat/map-loader`), `#9` (`feat/telemetry-hud`) | Cartes `.map` dynamiques (`malloc`/`realloc`) + erreurs E/S strictes + HUD `F3` (`clock_gettime`) |
 | **M4** | Déploiement Portfolio | Backlog | `#10` (`feat/wasm-demo`) | `make web` Emscripten jouable sur GitHub Pages + `README.md` d'architecture avec GIF |
 
 ---
 
 ## À faire (Backlog)
 
-- [ ] **#8 [M3] `feat/map-loader`** — Parseur de cartes externes `.map` (texte puis binaire) avec allocation dynamique (`malloc`/`realloc`) et gestion stricte des erreurs d'E/S.
-  - *Branche cible :* `feat/map-loader` (depuis `dev`) · [Issue #8](https://github.com/nathch-17/raycaster-raylib-c/issues/8)
 - [ ] **#9 [M3] `feat/telemetry-hud`** — Overlay `F3` (`clock_gettime` pour `raycast_ms` / `render_ms`, compteur mémoire tas).
   - *Branche cible :* `feat/telemetry-hud` (depuis `dev`) · [Issue #9](https://github.com/nathch-17/raycaster-raylib-c/issues/9)
 - [ ] **#10 [M4] `feat/wasm-demo`** — Cible `make web` avec Emscripten pour démo jouable sur GitHub Pages + `README.md` d'architecture avec GIF.
@@ -28,20 +26,22 @@
 
 ## En cours (In Progress)
 
-*(Aucune carte en cours d'implémentation — `#7` est en revue/tests ci-dessous.)*
+*(Aucune carte en cours d'implémentation — `#8` est en revue/tests ci-dessous.)*
 
 ---
 
 ## À tester / Valgrind (Review)
 
-- [ ] **#7 [M2] `feat/png-asset-loader`** *(Branche active `feat/png-asset-loader` — prêt pour commit & PR vers `dev`)* — Chargement de textures PNG externes depuis `assets/textures/` dans des tampons CPU `Color *` avec fallback et libération propre. ([Issue #7](https://github.com/nathch-17/raycaster-raylib-c/issues/7))
-  - **Zone A (Noyau Dur utilisateur) :** `TextureCPU` (`Color *pixels` dynamique), `enum TextureId`, `loadTextureFromPNG`, `freeTextureCPU`, `generateFallBackTexture`, intégration `initRenderer`/`freeRenderer`, gardes `pixels == NULL` dans `drawTexturedColumn`/`castFloorCeiling`.
-  - **Zone B (Plomberie IA) :** `tests/test_png_loader.c` (`make test-assets`, 16 PNG + resize 128->64 + erreurs + fallback + double-free + gardes `NULL` + rendu headless), `make check-assets`, `--preload-file assets` dans `web`, fiche Obsidian `03-Gestion-Memoire-Et-Textures.md`.
-  - **Gate vérifié :** `make re` (`-Wall -Wextra -Werror`), `make asan`, `make check-assets` (`16` PNG) et `make test-assets` (ASan/LSan + UBSan) OK (`0` warning, `0` fuite, `0` UB ; `valgrind` et `emcc` absents sur la machine).
+- [ ] **#8 [M3] `feat/map-loader`** *(Branche active `feat/map-loader` — prêt pour test interactif, commit & PR vers `dev`)* — Parseur de cartes externes `.map` (texte puis binaire `DMAP` v1) avec allocation dynamique (`malloc`/`realloc`) et gestion stricte des erreurs d'E/S. ([Issue #8](https://github.com/nathch-17/raycaster-raylib-c/issues/8))
+  - **Implémentation (dérogation exceptionnelle demandée par l'utilisateur) :** `Map` 1D row-major (`uint8_t *tiles`), `freeMap`, `mapGetTile`, `loadMapText` (`strtol` + `realloc` sécurisé), `saveMapBinary`/`loadMapBinary` (`DMAP` v1 little-endian, contrôle dimensions avant produit), validation topologique (bordures `> 0`, ≥ 1 case vide `0`), migration `raycaster.c`/`player.c`/`hud.c`/`game.c`.
+  - **Assets & Tests :** `assets/maps/{level1.map,level1.bmap,rect_arena.map}`, `tests/test_map_loader.c` (`make test-map`), mise à jour `tests/test_png_loader.c`, `make check-assets`, fiche Obsidian `04-Parseur-Map-Et-Allocation-Dynamique.md`.
+  - **Gate vérifié :** `make re` (`-Wall -Wextra -Werror`), `make asan`, `make check-assets`, `make test-assets` et `make test-map` (ASan/LSan + UBSan) OK (`0` warning, `0` fuite, `0` UB ; `valgrind` absent sur la machine).
 
 ---
 
 ## Terminé (Done)
+
+- [x] **#7 [M2] `feat/png-asset-loader`** (`PR #17` mergée dans `dev`) — Chargement de textures PNG externes depuis `assets/textures/` dans des tampons CPU `Color *` avec fallback et libération propre (`tests/test_png_loader.c` ASan/UBSan OK). ([Issue #7](https://github.com/nathch-17/raycaster-raylib-c/issues/7))
 
 - [x] **#6 [M2] `feat/floor-ceiling-casting`** (`PR #14` & `PR #15` mergées dans `dev`) — Raycasting horizontal des sols et plafonds texturés (`castFloorCeiling` dans `src/raycaster.c`, `textures[1..2]` dans `src/renderer.c`, test & benchmark ASan/UBSan `23.420 ms/frame`). ([Issue #6](https://github.com/nathch-17/raycaster-raylib-c/issues/6))
 - [x] **#5 [M2] `feat/textures-framebuffer`** (`PR #11` mergée dans `dev` & `main`) — `include/renderer.h`, `src/renderer.c`, `DrawTexturePro`, textures procédurales `64x64`, DDA + `wallX` / `texX` / `texY` dans `src/raycaster.c`. ([Issue #5](https://github.com/nathch-17/raycaster-raylib-c/issues/5))
