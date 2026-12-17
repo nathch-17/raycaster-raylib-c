@@ -7,9 +7,13 @@
 #include <stddef.h>
 
 
-static RayHit castSingleRay(const Player *pl, float ray_angle){
-   int mapX = (int)pl->pos_x;
-   int mapY = (int)pl->pos_y;
+static RayHit castSingleRay(const Player *pl, const Map *map, float ray_angle){
+   if (pl == NULL || map == NULL || map->tiles == NULL) {
+       RayHit empty = {0};
+       return empty;
+   }
+   int mapX = (int)floorf(pl->pos_x);
+   int mapY = (int)floorf(pl->pos_y);
 
 
    float ray_dir_x = cos(ray_angle);
@@ -56,9 +60,9 @@ static RayHit castSingleRay(const Player *pl, float ray_angle){
           side = 1;
       }
 
-      if (mapX < 0 || mapX >= MAP_WIDTH || mapY < 0 || mapY >= MAP_HEIGHT) break;
+      if (mapX < 0 || mapX >= map->width || mapY < 0 || mapY >= map->height) break;
 
-      if(map[mapY][mapX] > 0 ) hit = 1;
+      if(mapGetTile(map, mapX, mapY) > 0 ) hit = 1;
   }
 if(!hit){
     RayHit rayHit = {0};
@@ -88,7 +92,10 @@ if(!hit){
 
   return rayHit;
 }
-void castRays(Player *pl, Renderer *r) {
+void castRays(Player *pl, Renderer *r, const Map *map) {
+  if (pl == NULL || r == NULL || map == NULL || map->tiles == NULL) {
+      return;
+  }
 
   int screenWidth = r->width;
   float angle_step = PI / 3 / screenWidth;
@@ -97,7 +104,7 @@ void castRays(Player *pl, Renderer *r) {
 
   for (int i = 0; i < r->width; i++) {
       float ray_angle = start_angle + i * angle_step;
-      RayHit hit = castSingleRay(pl, ray_angle);
+      RayHit hit = castSingleRay(pl, map, ray_angle);
       if (!hit.hit || hit.perpDist <= 0.0001f)
           continue;
 

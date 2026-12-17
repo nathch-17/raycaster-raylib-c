@@ -38,11 +38,13 @@ web:
 		--preload-file assets
 
 check-assets:
-	@echo "Vérification des assets PNG requis..."
+	@echo "Vérification des assets PNG et cartes requis..."
 	@for f in \
 		assets/textures/walls/wall_bricks_rust.png \
 		assets/textures/flats/floor_tile_gray.png \
-		assets/textures/flats/ceiling_panel_gray.png; do \
+		assets/textures/flats/ceiling_panel_gray.png \
+		assets/maps/level1.map \
+		assets/maps/level1.bmap; do \
 		test -f "$$f" || { echo "ERREUR: asset manquant: $$f" >&2; exit 1; }; \
 	done
 	@echo "Assets par défaut OK — total PNG sous assets/textures/: $$(find assets/textures -type f -name '*.png' | wc -l)"
@@ -52,12 +54,17 @@ test-assets:
 		tests/test_png_loader.c src/renderer.c src/raycaster.c src/map.c src/player.c $(LDFLAGS) -o tests/test_png_loader
 	./tests/test_png_loader
 
+test-map:
+	$(CC) -Wall -Wextra -Werror -g -O1 -fsanitize=address,undefined -fno-omit-frame-pointer -I include \
+		tests/test_map_loader.c src/map.c src/raycaster.c src/renderer.c src/player.c $(LDFLAGS) -o tests/test_map_loader
+	./tests/test_map_loader
+
 clean:
 	rm -f $(OBJ)
 
 fclean: clean
-	rm -f $(NAME) $(NAME)_asan tests/test_png_loader index.html index.js index.wasm index.data
+	rm -f $(NAME) $(NAME)_asan tests/test_png_loader tests/test_map_loader index.html index.js index.wasm index.data
 
 re: fclean all
 
-.PHONY: all asan valgrind web check-assets test-assets clean fclean re
+.PHONY: all asan valgrind web check-assets test-assets test-map clean fclean re

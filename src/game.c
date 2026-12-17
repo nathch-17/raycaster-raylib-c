@@ -1,10 +1,12 @@
 #include "game.h"
 #include "hud.h"
+#include "map.h"
 #include "player.h"
 #include "raycaster.h"
-#include <raylib.h>
-#include <stdlib.h>
 #include "renderer.h"
+#include <raylib.h>
+#include <stdio.h>
+#include <stdlib.h>
 
 #if defined(PLATFORM_WEB)
 #include <emscripten/emscripten.h>
@@ -12,24 +14,32 @@
 
 static Player pl;
 static Renderer r;
-
+static Map currentMap;
 
 void updateDrawFrame(void) {
   BeginDrawing();
   ClearBackground(BLACK);
   clearFrameBuffer(&r, DARKGRAY, GRAY);
   castFloorCeiling(&pl, &r);
-  castRays(&pl,&r);
+  castRays(&pl, &r, &currentMap);
   presentFrameBuffer(&r);
-  movePlayer2(&pl);
-  drawHud(&pl);
+  movePlayer2(&pl, &currentMap);
+  drawHud(&pl, &currentMap);
   EndDrawing();
 }
 
 int main(void) {
+  if (!loadMapText(&currentMap, "assets/maps/level1.map")) {
+    fprintf(stderr, "Erreur: impossible de charger assets/maps/level1.map\n");
+    return EXIT_FAILURE;
+  }
 
   InitWindow(SCREEN_W, SCREEN_H, "mini jeu - basic window");
-  initRenderer(&r, SCREEN_W, SCREEN_H);
+  if (!initRenderer(&r, SCREEN_W, SCREEN_H)) {
+    freeMap(&currentMap);
+    CloseWindow();
+    return EXIT_FAILURE;
+  }
   initPlayer(&pl);
 
 #if defined(PLATFORM_WEB)
@@ -44,7 +54,8 @@ int main(void) {
     updateDrawFrame();
   }
 #endif
-freeRenderer(&r);
+  freeRenderer(&r);
+  freeMap(&currentMap);
 
   CloseWindow();
   return EXIT_SUCCESS;
